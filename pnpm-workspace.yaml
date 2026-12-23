@@ -1,10 +1,17 @@
+allowBuilds:
+    '@prisma/engines': set this to true or false
+    esbuild: set this to true or false
+    prisma: set this to true or false
+    sharp: set this to true or false
+    unrs-resolver: set this to true or false
+
 ignoredBuiltDependencies:
-  - '@prisma/engines'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - prisma
-  - sharp
-  - unrs-resolver
+    - '@prisma/engines'
+    - '@tailwindcss/oxide'
+    - esbuild
+    - prisma
+    - sharp
+    - unrs-resolver
 
 onlyBuiltDependencies:
-  - '@prisma/client'
+    - '@prisma/client'

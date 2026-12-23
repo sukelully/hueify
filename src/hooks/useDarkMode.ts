@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react';
 
 export function useDarkMode(): boolean {
-  const [isDark, setIsDark] = useState(false);
+    const [isDark, setIsDark] = useState(false);
 
-  useEffect(() => {
-    const matcher = window.matchMedia('(prefers-color-scheme: dark)');
-    setIsDark(matcher.matches);
+    useEffect(() => {
+        const matcher = window.matchMedia('(prefers-color-scheme: dark)');
+        setIsDark(matcher.matches);
 
-    const listener = (e: MediaQueryListEvent) => setIsDark(e.matches);
-    matcher.addEventListener('change', listener);
+        const listener = (e: MediaQueryListEvent) => setIsDark(e.matches);
+        matcher.addEventListener('change', listener);
 
-    return () => matcher.removeEventListener('change', listener);
-  }, []);
+        return () => matcher.removeEventListener('change', listener);
+    }, []);
 
-  return isDark;
+    return isDark;
 }

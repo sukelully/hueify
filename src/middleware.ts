@@ -3,17 +3,17 @@ import { getSessionCookie } from 'better-auth/cookies';
 
 // Routes middleware applies to
 export const config = {
-  matcher: ['/dashboard', '/playlist'],
+    matcher: ['/dashboard', '/playlist'],
 };
 
 export async function middleware(req: NextRequest) {
-  const sessionCookie = getSessionCookie(req);
+    const sessionCookie = getSessionCookie(req);
 
-  // Optimistically redirects unauthenticated users
-  // Still need to validate session in each page/route
-  if (!sessionCookie) {
-    return NextResponse.redirect(new URL('/signin', req.url));
-  }
+    // Optimistically redirects unauthenticated users
+    // Still need to validate session in each page/route
+    if (!sessionCookie) {
+        return NextResponse.redirect(new URL('/signin', req.url));
+    }
 
-  return NextResponse.next();
+    return NextResponse.next();
 }
