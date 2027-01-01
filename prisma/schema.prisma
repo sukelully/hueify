@@ -17,6 +17,7 @@ model User {
   emailVerified Boolean   @default(false)
   sessions      Session[]
   accounts      Account[]
+  hueifyRuns    HueifyRun[]
 
   @@map("user")
 }
@@ -64,4 +65,16 @@ model Verification {
   updatedAt  DateTime?
 
   @@map("verification")
+}
+
+// One row per playlist created by Hueify
+model HueifyRun {
+  playlistId       String   @id // Spotify ID of the created playlist
+  sourcePlaylistId String // Spotify ID of the playlist that was sorted
+  userId           String? // Null when saved without signing in
+  user             User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt        DateTime @default(now())
+
+  @@index([userId])
+  @@map("hueify_run")
 }

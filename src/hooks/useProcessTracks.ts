@@ -3,36 +3,44 @@
 import { useState, useEffect } from 'react';
 import ColorThief from 'colorthief';
 import { getPlaylistTracks } from '@/lib/actions';
-import { processTracksInBatches } from '@/utils/colorProcessing';
+import { chunkTracks } from '@/utils/colorProcessing';
 import type { ProcessedTrack } from '@/utils/colorProcessing';
 
 export function useProcessTracks(playlistId: string) {
-  const [processedTracks, setProcessedTracks] = useState<ProcessedTrack[]>([]);
-  const [progress, setProgress] = useState(0);
-  const [totalTracks, setTotalTracks] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+    const [processedTracks, setProcessedTracks] = useState<ProcessedTrack[]>([]);
+    const [progress, setProgress] = useState(0);
+    const [totalTracks, setTotalTracks] = useState(0);
+    const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const processColors = async () => {
-      const tracks = await getPlaylistTracks(playlistId);
-      setTotalTracks(tracks.length);
-      if (tracks.length === 0) {
-        setIsLoading(false);
-        return;
-      }
+    useEffect(() => {
+        let cancelled = false;
 
-      try {
-        const thief = new ColorThief();
-        await processTracksInBatches(tracks, thief, setProgress, setProcessedTracks);
-      } catch {
-        console.error('Error processing playlist colors');
-      } finally {
-        setIsLoading(false);
-      }
-    };
+        const processColors = async () => {
+            try {
+                const tracks = await getPlaylistTracks(playlistId);
+                if (cancelled) return;
+                setTotalTracks(tracks.length);
+                if (tracks.length === 0) return;
 
-    processColors();
-  }, [playlistId]);
+                const thief = new ColorThief();
+                await chunkTracks(
+                    tracks,
+                    thief,
+                    (val) => !cancelled && setProgress(val),
+                    (res) => !cancelled && setProcessedTracks(res)
+                );
+            } catch {
+                console.error('Error processing playlist colors');
+            } finally {
+                if (!cancelled) setIsLoading(false);
+            }
+        };
 
-  return { processedTracks, isLoading, progress, totalTracks };
+        processColors();
+        return () => {
+            cancelled = true;
+        };
+    }, [playlistId]);
+
+    return { processedTracks, isLoading, progress, totalTracks };
 }

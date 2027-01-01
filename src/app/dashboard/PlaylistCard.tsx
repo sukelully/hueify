@@ -1,43 +1,46 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { SimplifiedPlaylistObject } from '@/types/spotify/userPlaylists';
+import HueifiedIcon from '@/components/HueifiedIcon';
+import { DashboardPlaylist } from '@/types/spotify/userPlaylists';
 
 interface PlaylistCardProps {
-  playlist: SimplifiedPlaylistObject;
+    playlist: DashboardPlaylist;
 }
 
 export default function PlaylistCard({ playlist }: PlaylistCardProps) {
-  const cardBackgroundClass = playlist.description.toLowerCase().includes('hueify')
-    ? 'bg-[#6dc7bb] dark:bg-[#7a4da7] active:bg-[#7bdbce] hover:bg-[#7bdbce] dark:hover:bg-[#9e6dcf] dark:active:bg-[#9e6dcf]'
-    : 'bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 dark:hover:bg-slate-600';
+    const trackCount = playlist.items?.total ?? 0;
 
-  return (
-    <li
-      className={`flex cursor-pointer flex-col overflow-hidden rounded-lg transition duration-200 hover:scale-105 active:bg-gray-300 dark:active:bg-slate-600 ${cardBackgroundClass}`}
-    >
-      <Link href={`/playlist/${playlist.id}`}>
-        <div className="relative aspect-square w-full flex-shrink-0">
-          <Image
-            src={playlist.images?.[0]?.url ?? '/spotify/spotify-green.png'}
-            alt={`${playlist.name} cover`}
-            sizes="(width: 100%)"
-            fill
-            className="rounded-t-lg object-cover"
-          />
-        </div>
+    return (
+        <li>
+            <Link
+                href={`/playlist/${playlist.id}`}
+                className="group border-border bg-surface hover:bg-surface-hover flex h-full flex-col overflow-hidden rounded-xl border shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg active:translate-y-0"
+            >
+                <div className="relative aspect-square w-full flex-shrink-0 overflow-hidden">
+                    <Image
+                        src={playlist.images?.[0]?.url ?? '/spotify/spotify-green.png'}
+                        alt={`${playlist.name} cover`}
+                        sizes="(max-width: 768px) 50vw, 170px"
+                        fill
+                        className="object-cover transition duration-300 group-hover:scale-105"
+                    />
+                </div>
 
-        <div className="flex flex-col items-center justify-center p-4">
-          <h3
-            className="w-full truncate text-center text-lg font-bold md:text-xl"
-            title={playlist.name}
-          >
-            {playlist.name}
-          </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            {playlist.tracks.total} {playlist.tracks.total !== 1 ? 'tracks' : 'track'}
-          </p>
-        </div>
-      </Link>
-    </li>
-  );
+                <div className="flex flex-col gap-0.5 px-3 py-3">
+                    <h3
+                        className="truncate text-sm font-semibold md:text-base"
+                        title={playlist.name}
+                    >
+                        {playlist.name}
+                    </h3>
+                    <div className="flex h-5 items-center justify-between gap-2">
+                        <p className="text-secondary-text min-w-0 truncate text-xs md:text-sm">
+                            {trackCount} {trackCount !== 1 ? 'tracks' : 'track'}
+                        </p>
+                        {playlist.isHueified && <HueifiedIcon className="shrink-0" />}
+                    </div>
+                </div>
+            </Link>
+        </li>
+    );
 }
