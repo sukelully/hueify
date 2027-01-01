@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { SimplifiedPlaylistObject } from '@/types/spotify/userPlaylists';
+import HueifiedIcon from '@/components/HueifiedIcon';
+import { DashboardPlaylist } from '@/types/spotify/userPlaylists';
 
 interface PlaylistCardProps {
-    playlist: SimplifiedPlaylistObject;
+    playlist: DashboardPlaylist;
 }
 
 export default function PlaylistCard({ playlist }: PlaylistCardProps) {
-    const isHueified = playlist.description?.toLowerCase().includes('hueify') ?? false;
-    const trackCount = playlist.tracks.total;
+    const trackCount = playlist.items?.total ?? 0;
 
     return (
         <li>
@@ -24,11 +24,6 @@ export default function PlaylistCard({ playlist }: PlaylistCardProps) {
                         fill
                         className="object-cover transition duration-300 group-hover:scale-105"
                     />
-                    {isHueified && (
-                        <span className="bg-primary text-primary-foreground absolute top-2 right-2 rounded-full px-2 py-0.5 text-xs font-semibold shadow-md">
-                            Hueified
-                        </span>
-                    )}
                 </div>
 
                 <div className="flex flex-col gap-0.5 px-3 py-3">
@@ -38,9 +33,12 @@ export default function PlaylistCard({ playlist }: PlaylistCardProps) {
                     >
                         {playlist.name}
                     </h3>
-                    <p className="text-secondary-text text-xs md:text-sm">
-                        {trackCount} {trackCount !== 1 ? 'tracks' : 'track'}
-                    </p>
+                    <div className="flex h-5 items-center justify-between gap-2">
+                        <p className="text-secondary-text min-w-0 truncate text-xs md:text-sm">
+                            {trackCount} {trackCount !== 1 ? 'tracks' : 'track'}
+                        </p>
+                        {playlist.isHueified && <HueifiedIcon className="shrink-0" />}
+                    </div>
                 </div>
             </Link>
         </li>

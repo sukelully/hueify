@@ -196,6 +196,7 @@ export type UserWhereInput = {
     emailVerified?: Prisma.BoolFilter<'User'> | boolean;
     sessions?: Prisma.SessionListRelationFilter;
     accounts?: Prisma.AccountListRelationFilter;
+    hueifyRuns?: Prisma.HueifyRunListRelationFilter;
 };
 
 export type UserOrderByWithRelationInput = {
@@ -208,6 +209,7 @@ export type UserOrderByWithRelationInput = {
     emailVerified?: Prisma.SortOrder;
     sessions?: Prisma.SessionOrderByRelationAggregateInput;
     accounts?: Prisma.AccountOrderByRelationAggregateInput;
+    hueifyRuns?: Prisma.HueifyRunOrderByRelationAggregateInput;
 };
 
 export type UserWhereUniqueInput = Prisma.AtLeast<
@@ -224,6 +226,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
         emailVerified?: Prisma.BoolFilter<'User'> | boolean;
         sessions?: Prisma.SessionListRelationFilter;
         accounts?: Prisma.AccountListRelationFilter;
+        hueifyRuns?: Prisma.HueifyRunListRelationFilter;
     },
     'id' | 'email'
 >;
@@ -264,6 +267,7 @@ export type UserCreateInput = {
     emailVerified?: boolean;
     sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
     accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+    hueifyRuns?: Prisma.HueifyRunCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateInput = {
@@ -276,6 +280,7 @@ export type UserUncheckedCreateInput = {
     emailVerified?: boolean;
     sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
     accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+    hueifyRuns?: Prisma.HueifyRunUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserUpdateInput = {
@@ -288,6 +293,7 @@ export type UserUpdateInput = {
     emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
     sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
     accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+    hueifyRuns?: Prisma.HueifyRunUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateInput = {
@@ -300,6 +306,7 @@ export type UserUncheckedUpdateInput = {
     emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
     sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
     accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+    hueifyRuns?: Prisma.HueifyRunUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateManyInput = {
@@ -365,6 +372,11 @@ export type UserMinOrderByAggregateInput = {
 export type UserScalarRelationFilter = {
     is?: Prisma.UserWhereInput;
     isNot?: Prisma.UserWhereInput;
+};
+
+export type UserNullableScalarRelationFilter = {
+    is?: Prisma.UserWhereInput | null;
+    isNot?: Prisma.UserWhereInput | null;
 };
 
 export type StringFieldUpdateOperationsInput = {
@@ -435,6 +447,34 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
     >;
 };
 
+export type UserCreateNestedOneWithoutHueifyRunsInput = {
+    create?: Prisma.XOR<
+        Prisma.UserCreateWithoutHueifyRunsInput,
+        Prisma.UserUncheckedCreateWithoutHueifyRunsInput
+    >;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutHueifyRunsInput;
+    connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutHueifyRunsNestedInput = {
+    create?: Prisma.XOR<
+        Prisma.UserCreateWithoutHueifyRunsInput,
+        Prisma.UserUncheckedCreateWithoutHueifyRunsInput
+    >;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutHueifyRunsInput;
+    upsert?: Prisma.UserUpsertWithoutHueifyRunsInput;
+    disconnect?: Prisma.UserWhereInput | boolean;
+    delete?: Prisma.UserWhereInput | boolean;
+    connect?: Prisma.UserWhereUniqueInput;
+    update?: Prisma.XOR<
+        Prisma.XOR<
+            Prisma.UserUpdateToOneWithWhereWithoutHueifyRunsInput,
+            Prisma.UserUpdateWithoutHueifyRunsInput
+        >,
+        Prisma.UserUncheckedUpdateWithoutHueifyRunsInput
+    >;
+};
+
 export type UserCreateWithoutSessionsInput = {
     id?: string;
     email: string;
@@ -444,6 +484,7 @@ export type UserCreateWithoutSessionsInput = {
     updatedAt?: Date | string;
     emailVerified?: boolean;
     accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+    hueifyRuns?: Prisma.HueifyRunCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -455,6 +496,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
     updatedAt?: Date | string;
     emailVerified?: boolean;
     accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+    hueifyRuns?: Prisma.HueifyRunUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -494,6 +536,7 @@ export type UserUpdateWithoutSessionsInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
     accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+    hueifyRuns?: Prisma.HueifyRunUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -505,6 +548,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
     accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+    hueifyRuns?: Prisma.HueifyRunUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutAccountsInput = {
@@ -516,6 +560,7 @@ export type UserCreateWithoutAccountsInput = {
     updatedAt?: Date | string;
     emailVerified?: boolean;
     sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+    hueifyRuns?: Prisma.HueifyRunCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -527,6 +572,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
     updatedAt?: Date | string;
     emailVerified?: boolean;
     sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+    hueifyRuns?: Prisma.HueifyRunUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -566,6 +612,7 @@ export type UserUpdateWithoutAccountsInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
     sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+    hueifyRuns?: Prisma.HueifyRunUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -577,6 +624,83 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
     sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+    hueifyRuns?: Prisma.HueifyRunUncheckedUpdateManyWithoutUserNestedInput;
+};
+
+export type UserCreateWithoutHueifyRunsInput = {
+    id?: string;
+    email: string;
+    name?: string | null;
+    image?: string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    emailVerified?: boolean;
+    sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+    accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+};
+
+export type UserUncheckedCreateWithoutHueifyRunsInput = {
+    id?: string;
+    email: string;
+    name?: string | null;
+    image?: string | null;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    emailVerified?: boolean;
+    sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+    accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+};
+
+export type UserCreateOrConnectWithoutHueifyRunsInput = {
+    where: Prisma.UserWhereUniqueInput;
+    create: Prisma.XOR<
+        Prisma.UserCreateWithoutHueifyRunsInput,
+        Prisma.UserUncheckedCreateWithoutHueifyRunsInput
+    >;
+};
+
+export type UserUpsertWithoutHueifyRunsInput = {
+    update: Prisma.XOR<
+        Prisma.UserUpdateWithoutHueifyRunsInput,
+        Prisma.UserUncheckedUpdateWithoutHueifyRunsInput
+    >;
+    create: Prisma.XOR<
+        Prisma.UserCreateWithoutHueifyRunsInput,
+        Prisma.UserUncheckedCreateWithoutHueifyRunsInput
+    >;
+    where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutHueifyRunsInput = {
+    where?: Prisma.UserWhereInput;
+    data: Prisma.XOR<
+        Prisma.UserUpdateWithoutHueifyRunsInput,
+        Prisma.UserUncheckedUpdateWithoutHueifyRunsInput
+    >;
+};
+
+export type UserUpdateWithoutHueifyRunsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+    sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+    accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutHueifyRunsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+    sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+    accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 /**
@@ -586,6 +710,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
 export type UserCountOutputType = {
     sessions: number;
     accounts: number;
+    hueifyRuns: number;
 };
 
 export type UserCountOutputTypeSelect<
@@ -593,6 +718,7 @@ export type UserCountOutputTypeSelect<
 > = {
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs;
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs;
+    hueifyRuns?: boolean | UserCountOutputTypeCountHueifyRunsArgs;
 };
 
 /**
@@ -625,6 +751,15 @@ export type UserCountOutputTypeCountAccountsArgs<
     where?: Prisma.AccountWhereInput;
 };
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountHueifyRunsArgs<
+    ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+    where?: Prisma.HueifyRunWhereInput;
+};
+
 export type UserSelect<
     ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetSelect<
@@ -638,6 +773,7 @@ export type UserSelect<
         emailVerified?: boolean;
         sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>;
         accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>;
+        hueifyRuns?: boolean | Prisma.User$hueifyRunsArgs<ExtArgs>;
         _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
     },
     ExtArgs['result']['user']
@@ -694,6 +830,7 @@ export type UserInclude<
 > = {
     sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>;
     accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>;
+    hueifyRuns?: boolean | Prisma.User$hueifyRunsArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<
@@ -710,6 +847,7 @@ export type $UserPayload<
     objects: {
         sessions: Prisma.$SessionPayload<ExtArgs>[];
         accounts: Prisma.$AccountPayload<ExtArgs>[];
+        hueifyRuns: Prisma.$HueifyRunPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<
         {
@@ -1277,6 +1415,17 @@ export interface Prisma__UserClient<
           >
         | Null
     >;
+    hueifyRuns<T extends Prisma.User$hueifyRunsArgs<ExtArgs> = {}>(
+        args?: Prisma.Subset<T, Prisma.User$hueifyRunsArgs<ExtArgs>>
+    ): Prisma.PrismaPromise<
+        | runtime.Types.Result.GetResult<
+              Prisma.$HueifyRunPayload<ExtArgs>,
+              T,
+              'findMany',
+              GlobalOmitOptions
+          >
+        | Null
+    >;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1779,6 +1928,32 @@ export type User$accountsArgs<
     take?: number;
     skip?: number;
     distinct?: Prisma.AccountScalarFieldEnum | Prisma.AccountScalarFieldEnum[];
+};
+
+/**
+ * User.hueifyRuns
+ */
+export type User$hueifyRunsArgs<
+    ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+    /**
+     * Select specific fields to fetch from the HueifyRun
+     */
+    select?: Prisma.HueifyRunSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the HueifyRun
+     */
+    omit?: Prisma.HueifyRunOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HueifyRunInclude<ExtArgs> | null;
+    where?: Prisma.HueifyRunWhereInput;
+    orderBy?: Prisma.HueifyRunOrderByWithRelationInput | Prisma.HueifyRunOrderByWithRelationInput[];
+    cursor?: Prisma.HueifyRunWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.HueifyRunScalarFieldEnum | Prisma.HueifyRunScalarFieldEnum[];
 };
 
 /**

@@ -379,6 +379,7 @@ export const ModelName = {
     Session: 'Session',
     Account: 'Account',
     Verification: 'Verification',
+    HueifyRun: 'HueifyRun',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -398,7 +399,7 @@ export type TypeMap<
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: 'user' | 'session' | 'account' | 'verification';
+        modelProps: 'user' | 'session' | 'account' | 'verification' | 'hueifyRun';
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -706,6 +707,82 @@ export type TypeMap<
                 };
             };
         };
+        HueifyRun: {
+            payload: Prisma.$HueifyRunPayload<ExtArgs>;
+            fields: Prisma.HueifyRunFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.HueifyRunFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.HueifyRunFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>;
+                };
+                findFirst: {
+                    args: Prisma.HueifyRunFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.HueifyRunFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>;
+                };
+                findMany: {
+                    args: Prisma.HueifyRunFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>[];
+                };
+                create: {
+                    args: Prisma.HueifyRunCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>;
+                };
+                createMany: {
+                    args: Prisma.HueifyRunCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.HueifyRunCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>[];
+                };
+                delete: {
+                    args: Prisma.HueifyRunDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>;
+                };
+                update: {
+                    args: Prisma.HueifyRunUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.HueifyRunDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.HueifyRunUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.HueifyRunUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>[];
+                };
+                upsert: {
+                    args: Prisma.HueifyRunUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$HueifyRunPayload>;
+                };
+                aggregate: {
+                    args: Prisma.HueifyRunAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateHueifyRun>;
+                };
+                groupBy: {
+                    args: Prisma.HueifyRunGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.HueifyRunGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.HueifyRunCountArgs<ExtArgs>;
+                    result:
+                        | runtime.Types.Utils.Optional<Prisma.HueifyRunCountAggregateOutputType>
+                        | number;
+                };
+            };
+        };
     };
 } & {
     other: {
@@ -801,6 +878,16 @@ export const VerificationScalarFieldEnum = {
 
 export type VerificationScalarFieldEnum =
     (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum];
+
+export const HueifyRunScalarFieldEnum = {
+    playlistId: 'playlistId',
+    sourcePlaylistId: 'sourcePlaylistId',
+    userId: 'userId',
+    createdAt: 'createdAt',
+} as const;
+
+export type HueifyRunScalarFieldEnum =
+    (typeof HueifyRunScalarFieldEnum)[keyof typeof HueifyRunScalarFieldEnum];
 
 export const SortOrder = {
     asc: 'asc',
@@ -969,6 +1056,7 @@ export type GlobalOmitConfig = {
     session?: Prisma.SessionOmit;
     account?: Prisma.AccountOmit;
     verification?: Prisma.VerificationOmit;
+    hueifyRun?: Prisma.HueifyRunOmit;
 };
 
 /* Types for Logging */

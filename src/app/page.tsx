@@ -33,7 +33,7 @@ export default function Home() {
                     Add a little{' '}
                     <span className="relative font-bold">
                         hue
-                        <span className="absolute bottom-[2px] left-0 h-[2px] w-full rounded-full bg-gradient-to-r from-[#1ed661] via-[#17b5a0] to-[#2f7be0] dark:via-[#17a08f] dark:to-[#3b6fc4]"></span>
+                        <span className="absolute bottom-0.5 left-0 h-0.5 w-full rounded-full bg-linear-to-r from-[#9a6dc7] via-[#6c8ec7] to-[#6dc7bb] dark:from-[#7a4da7] dark:via-[#4c6ea7] dark:to-[#4da79b]"></span>
                     </span>{' '}
                     to your playlists.
                 </p>

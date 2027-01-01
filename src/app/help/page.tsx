@@ -5,12 +5,10 @@ export default function HelpPage() {
                 <h1 className="font-corben text-center text-3xl font-bold">Help & FAQ</h1>
 
                 <section className="space-y-3">
-                    <h2 className="text-xl font-semibold">What does Hueify do?</h2>
+                    <h2 className="text-xl font-semibold">What is Hueify?</h2>
                     <p className="text-gray-700 dark:text-gray-300">
-                        Hueify lets you sort your Spotify playlists by the{' '}
-                        <span className="font-medium">dominant colors </span>
-                        of their tracks&apos; album artwork and sorts them using the LCH hue color
-                        wheel (0-360).
+                        Hueify sorts Spotify playlists by the dominant color of their tracks&apos;
+                        album artwork.
                     </p>
                 </section>
 
@@ -27,28 +25,22 @@ export default function HelpPage() {
 
                 <section className="space-y-3">
                     <h2 className="text-xl font-semibold">How do I use it?</h2>
-                    <ol className="list-inside list-decimal space-y-2 text-gray-700 dark:text-gray-300">
+                    <ol className="ml-4 list-inside list-decimal space-y-2 text-gray-700 dark:text-gray-300">
                         <li>
                             Copy the link of the playlist you want to sort. (Three dots &gt; Share
                             &gt; Copy link to playlist)
                         </li>
-                        <li>Paste it in the input element on the homepage.</li>
-                        <li>
-                            Fine-tune your playlist by selecting the best color option for each
-                            track.
-                        </li>
-                        <li>
-                            Save your newly sorted playlist through Hueify, then add it to your own
-                            Spotify library.
-                        </li>
+                        <li>Paste it in searchbar on the homepage.</li>
+                        <li>Review and fine-tune the sort results.</li>
+                        <li>Save the playlist to Spotify and add it to your own library.</li>
                     </ol>
                 </section>
 
                 <section className="space-y-3">
                     <h2 className="text-xl font-semibold">Why can&apos;t I sign in?</h2>
                     <p className="text-gray-700 dark:text-gray-300">
-                        Hueify is currently in developer mode with limited access while in testing.
-                        If you&apos;d like to try it, please reach out!
+                        Hueify is currently limited to 5 users due to Spotify&apos;s API policy.
+                        Please contact me if you are interested :)
                     </p>
                 </section>
 

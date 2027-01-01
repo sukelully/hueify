@@ -12,18 +12,18 @@ export default async function SignIn() {
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center">
-            <div className="mt-14 flex max-w-md flex-col items-center justify-center gap-3 text-center">
+            <div className="mt-14 flex max-w-md flex-col items-center justify-center gap-8">
                 <SignInBtn isLogo />
                 <p className="text-secondary-text">
-                    Hueify is currently in developer mode with limited access while in testing. If
-                    you&apos;d like to try it, please contact{' '}
+                    <strong> Hueify is currently limited to 5 users</strong> due to Spotify&apos;s
+                    API policy. Please reach out to{' '}
                     <a
                         href="mailto:luke@sukelully.dev"
                         className="text-blue-600 underline dark:text-blue-400"
                     >
                         luke@sukelully.dev
-                    </a>
-                    .
+                    </a>{' '}
+                    if you are interested :)
                 </p>
             </div>
         </div>

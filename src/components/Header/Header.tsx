@@ -49,7 +49,7 @@ export default function Header() {
                     <h1 className="font-corben relative bottom-[2px] scale-x-110 scale-y-90 transform text-3xl font-bold tracking-widest">
                         hueify
                     </h1>
-                    <div className="h-1 w-full rounded-full bg-gradient-to-r from-[#1ed661] via-[#17b5a0] to-[#2f7be0] dark:from-[#1ed661] dark:via-[#17a08f] dark:to-[#3b6fc4]"></div>
+                    <div className="h-1 w-full rounded-full bg-gradient-to-r from-[#9a6dc7] via-[#6c8ec7] to-[#6dc7bb] dark:from-[#7a4da7] dark:via-[#4c6ea7] dark:to-[#4da79b]"></div>
                 </Link>
 
                 {/* Right side (nav + auth) */}

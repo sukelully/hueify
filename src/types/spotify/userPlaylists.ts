@@ -7,7 +7,7 @@ interface SimplifiedTracksObject {
 
 export interface SimplifiedPlaylistObject {
     collaborative: boolean;
-    description: string;
+    description: string | null;
     external_urls: ExternalUrls;
     href: string;
     id: string;
@@ -16,9 +16,14 @@ export interface SimplifiedPlaylistObject {
     owner: PlaylistOwner;
     public: boolean;
     snapshot_id: string;
-    tracks: SimplifiedTracksObject;
+    items?: SimplifiedTracksObject;
     type: string;
     uri: string;
+}
+
+// Playlist as shown on the dashboard
+export interface DashboardPlaylist extends SimplifiedPlaylistObject {
+    isHueified: boolean;
 }
 
 export type SpotifyPlaylistsResponse = Paging<SimplifiedPlaylistObject>;

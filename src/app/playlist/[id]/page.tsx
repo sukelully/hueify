@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { PlaylistResponse } from '@/types/spotify/playlist';
 import { getPlaylist } from '@/lib/actions';
+import { GuestAccessError } from '@/lib/guestAccess';
+import ErrorScreen from '@/components/ErrorScreen';
 import PlaylistClient from './PlaylistClient';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
@@ -16,7 +18,16 @@ export default async function PlaylistPage({ params }: Params) {
         headers: await headers(),
     });
 
-    const playlist: PlaylistResponse = await getPlaylist(id);
+    let playlist: PlaylistResponse;
+    try {
+        playlist = await getPlaylist(id);
+    } catch (error) {
+        if (!(error instanceof GuestAccessError)) throw error;
+        console.error(error.message);
+        return (
+            <ErrorScreen message="Public playlist links aren't working right now. Please try again later." />
+        );
+    }
 
     return (
         <div className="relative flex h-screen flex-col items-center">

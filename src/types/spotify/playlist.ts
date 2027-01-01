@@ -107,7 +107,7 @@ export interface PlaylistTrackObject {
     added_at: string | null;
     added_by: AddedByObject | null;
     is_local: boolean;
-    track: TrackObject | EpisodeObject;
+    item: TrackObject | EpisodeObject | null; // Null when unavailable
 }
 
 type PlaylistTracks = Paging<PlaylistTrackObject>;
@@ -122,7 +122,7 @@ export interface PlaylistResponse {
     name: string;
     owner: PlaylistOwner;
     public: boolean;
-    tracks: PlaylistTracks;
+    items?: PlaylistTracks; // Omitted for Spotify-owned editorial playlists
     type: string;
     uri: string;
 }

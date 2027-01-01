@@ -62,3 +62,8 @@ export type Account = Prisma.AccountModel;
  *
  */
 export type Verification = Prisma.VerificationModel;
+/**
+ * Model HueifyRun
+ *
+ */
+export type HueifyRun = Prisma.HueifyRunModel;

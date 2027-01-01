@@ -52,6 +52,7 @@ export const ModelName = {
     Session: 'Session',
     Account: 'Account',
     Verification: 'Verification',
+    HueifyRun: 'HueifyRun',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -126,6 +127,16 @@ export const VerificationScalarFieldEnum = {
 
 export type VerificationScalarFieldEnum =
     (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum];
+
+export const HueifyRunScalarFieldEnum = {
+    playlistId: 'playlistId',
+    sourcePlaylistId: 'sourcePlaylistId',
+    userId: 'userId',
+    createdAt: 'createdAt',
+} as const;
+
+export type HueifyRunScalarFieldEnum =
+    (typeof HueifyRunScalarFieldEnum)[keyof typeof HueifyRunScalarFieldEnum];
 
 export const SortOrder = {
     asc: 'asc',

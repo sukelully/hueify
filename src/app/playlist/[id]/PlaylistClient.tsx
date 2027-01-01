@@ -6,10 +6,12 @@ import NextImage from 'next/image';
 import { PlaylistResponse } from '@/types/spotify/playlist';
 import { createPlaylist, populatePlaylist } from '@/lib/actions';
 import LoadingScreen from '@/components/LoadingScreen';
+import ConfirmSaveDialog from './ConfirmSaveDialog';
 import { useProcessTracks } from '@/hooks/useProcessTracks';
 import { getLCH, getArtworkUrl, limitOnePerAlbum } from '@/utils/colorProcessing';
 import type { ProcessedTrack } from '@/utils/colorProcessing';
 import type { Session } from '@/lib/auth';
+import { HUEIFY_NAME_SUFFIX } from '@/utils/hueified';
 
 const HUE_BUCKET = 15;
 const CHROMA_BUCKET = 10;
@@ -25,15 +27,16 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
     const [activeTrackId, setActiveTrackId] = useState<string | null>(null);
     const [isSaving, setIsSaving] = useState(false);
     const [onePerAlbum, setOnePerAlbum] = useState(false);
+    const [isConfirming, setIsConfirming] = useState(false);
     const router = useRouter();
+    const newPlaylistName = `${playlist.name}${HUEIFY_NAME_SUFFIX}`;
 
     // Save playlist to Spotify
     const savePlaylist = async () => {
+        setIsConfirming(false);
         setIsSaving(true);
         try {
-            const playlistName = `${playlist.name} (Hueify)`;
-
-            const playlistId = await createPlaylist(playlistName);
+            const playlistId = await createPlaylist(newPlaylistName, playlist.id);
             await populatePlaylist(playlistId, sortedTrackUris);
 
             window.open(`https://open.spotify.com/playlist/${playlistId}`, '_blank');
@@ -82,7 +85,7 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
     if (isLoading || isSaving)
         return <LoadingScreen message={isSaving ? 'Saving playlist...' : null} />;
 
-    if (playlist.tracks.items.length < 30) {
+    if ((playlist.items?.items.length ?? 0) < 30) {
         return (
             <div className="mt-14 flex h-full w-full flex-col items-center justify-center p-4 md:mt-1">
                 <div className="flex max-w-md flex-col items-center text-center">
@@ -101,11 +104,11 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
     return (
         <div className="mt-12 flex h-full w-full flex-col items-center p-4">
             <div className="flex h-full w-full max-w-4xl flex-col">
-                <h1 className="font-corben px-12 text-center text-xl font-bold md:px-24 md:text-3xl">
+                <h1 className="font-corben mb-2 px-12 text-center text-xl font-bold md:px-24 md:text-3xl">
                     {playlist.name}
                 </h1>
                 <p className="text-secondary-text mb-2 px-12 text-center text-sm md:text-base">
-                    Track seem out of place? Tap on it to select a better color option.
+                    Track out of place? Tap it to select a better color option.
                 </p>
                 <label className="text-secondary-text mb-2 flex cursor-pointer items-center justify-center gap-2 text-sm">
                     <input
@@ -113,7 +116,7 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
                         checked={onePerAlbum}
                         onChange={(e) => setOnePerAlbum(e.target.checked)}
                     />
-                    Limit to one track per album
+                    One track per album
                 </label>
                 <ul className="scrollbar-thin scrollbar-thumb-gray-400 grid flex-1 grid-cols-4 gap-2 overflow-y-auto px-4 md:grid-cols-6">
                     {sortedTracks.map((item, index) => {
@@ -143,13 +146,22 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
 
                 <div className="mb-20 flex justify-center py-6 md:mb-16">
                     <button
-                        onClick={savePlaylist}
+                        onClick={() => setIsConfirming(true)}
                         className="btn hover:bg-black-active w-fit rounded-lg bg-black px-4 py-2 text-white dark:bg-white dark:text-black"
                     >
                         Save playlist to Spotify
                     </button>
                 </div>
             </div>
+
+            {isConfirming && (
+                <ConfirmSaveDialog
+                    playlistName={newPlaylistName}
+                    trackCount={sortedTrackUris.length}
+                    onConfirm={savePlaylist}
+                    onCancel={() => setIsConfirming(false)}
+                />
+            )}
 
             {/* Palette Popup */}
             {activeTrackId &&
