@@ -30,7 +30,8 @@
         "node-vibrant": "^4.0.3",
         "pg": "^8.16.3",
         "react": "19.1.0",
-        "react-dom": "19.1.0"
+        "react-dom": "19.1.0",
+        "resend": "^6.51.3"
     },
     "devDependencies": {
         "@eslint/eslintrc": "^3.3.3",

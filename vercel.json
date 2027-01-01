@@ -1,0 +1,11 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "schedules": {
+        "spotify-token-check": {
+            "schedule": "0 9 * * *",
+            "path": "/api/cron/spotify-token",
+            "requestMethod": "GET",
+            "timezone": "Europe/London"
+        }
+    }
+}
