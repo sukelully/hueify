@@ -72,9 +72,16 @@ Hueify sorts Spotify playlists by the dominant color of each track's artwork, th
 
     # Only needed to sort playlists without signing in
     SPOTIFY_REFRESH_TOKEN=
+    SPOTIFY_REFRESH_TOKEN_ISSUED_AT=
+
+    # Only needed for email alerts about that token
+    RESEND_API_KEY=
+    CRON_SECRET=
     ```
 
-    `SPOTIFY_REFRESH_TOKEN` belongs to the Spotify account that saves playlists for visitors who are not signed in.
+    `SPOTIFY_REFRESH_TOKEN` belongs to the Spotify account that saves playlists for visitors who are not signed in. Spotify ends it 180 days after that account signs in, so set `SPOTIFY_REFRESH_TOKEN_ISSUED_AT` to the sign-in date (`YYYY-MM-DD`) and update both together.
+
+    `CRON_SECRET` is a random string of at least 16 characters. It protects the daily token check that Vercel runs from `vercel.json`.
 
 4. Create the tables in a new, empty database:
 

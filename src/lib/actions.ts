@@ -1,11 +1,13 @@
 'use server';
 
 import { auth } from '@/lib/auth';
-import { GuestAccessError, describeRefreshFailure } from '@/lib/guestAccess';
+import { alertGuestAccessFailure } from '@/lib/alerts';
+import { GuestAccessError, getGuestAccessToken } from '@/lib/guestAccess';
 import prisma from '@/lib/prisma';
 import { isHueifiedPlaylist } from '@/utils/hueified';
 import type { PlaylistTrackObject } from '@/types/spotify/playlist';
 import { headers } from 'next/headers';
+import { after } from 'next/server';
 import { TrackObject, EpisodeObject } from '@/types/spotify/playlist';
 import type { DashboardPlaylist, SpotifyPlaylistsResponse } from '@/types/spotify/userPlaylists';
 
@@ -49,33 +51,13 @@ async function getAccessToken(): Promise<string> {
         return accessToken;
     }
 
-    // Hueify Spotify account access token
-    const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
-    if (!refreshToken) throw new GuestAccessError('SPOTIFY_REFRESH_TOKEN is not set.');
-
-    const res = await fetch('https://accounts.spotify.com/api/token', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-            Authorization:
-                'Basic ' +
-                Buffer.from(
-                    process.env.SPOTIFY_CLIENT_ID + ':' + process.env.SPOTIFY_CLIENT_SECRET
-                ).toString('base64'),
-        },
-        body: new URLSearchParams({
-            grant_type: 'refresh_token',
-            refresh_token: refreshToken,
-        }),
-    });
-
-    if (!res.ok) {
-        const text = await res.text();
-        throw new GuestAccessError(describeRefreshFailure(res.status, text));
+    try {
+        return await getGuestAccessToken();
+    } catch (error) {
+        // Email after the response so visitors don't wait for it
+        if (error instanceof GuestAccessError) after(() => alertGuestAccessFailure(error));
+        throw error;
     }
-
-    const data = await res.json();
-    return data.access_token;
 }
 
 // IDs of the given playlists that were created by Hueify, according to the run log
