@@ -4,8 +4,8 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { authClient } from '@/lib/auth-client';
-import PublicSignInBtn from '../PublicSignInBtn';
-import SignOutBtn from '../SignOutBtn';
+import PublicSignInBtn from './PublicSignInBtn';
+import SignOutBtn from './SignOutBtn';
 
 export default function Header() {
     const { data: session } = authClient.useSession();
