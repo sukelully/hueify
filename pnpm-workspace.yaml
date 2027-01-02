@@ -4,3 +4,6 @@ allowBuilds:
     prisma: false
     sharp: false
     unrs-resolver: false
+overrides:
+    # Next.js pins a version with known vulnerabilities
+    'next>postcss': ^8.5.23

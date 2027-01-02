@@ -4,8 +4,9 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { authClient } from '@/lib/auth-client';
-import PublicSignInBtn from '../PublicSignInBtn';
-import SignOutBtn from '../SignOutBtn';
+import PublicSignInBtn from './PublicSignInBtn';
+import SignOutBtn from './SignOutBtn';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
     const { data: session } = authClient.useSession();
@@ -53,7 +54,7 @@ export default function Header() {
                 </Link>
 
                 {/* Right side (nav + auth) */}
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3 md:gap-6">
                     {/* Desktop nav */}
                     <nav className="hidden items-center gap-6 md:flex">
                         {navItems.map((item) => (
@@ -62,6 +63,8 @@ export default function Header() {
                             </Link>
                         ))}
                     </nav>
+
+                    <ThemeToggle />
 
                     {/* Mobile menu toggle */}
                     <button
@@ -107,6 +110,13 @@ export default function Header() {
                                             >
                                                 Dashboard
                                             </Link>
+                                            <Link
+                                                href="/account"
+                                                onClick={() => setDropdownMenuOpen(false)}
+                                                className="hover:bg-white-active active:bg-white-active dark:hover:bg-neutral rounded-lg px-3 py-2 transition-colors duration-300"
+                                            >
+                                                Account
+                                            </Link>
                                             <hr className="my-2 border-gray-200 dark:border-gray-700" />
                                             <SignOutBtn
                                                 onClick={() => setDropdownMenuOpen(false)}
@@ -139,13 +149,22 @@ export default function Header() {
                 <nav className="flex min-h-screen flex-col gap-4 py-8">
                     <hr className="border-gray-200 dark:border-gray-700" />
                     {session && (
-                        <Link
-                            href="/dashboard"
-                            className="text-secondary-text"
-                            onClick={closeMobileMenu}
-                        >
-                            Dashboard
-                        </Link>
+                        <>
+                            <Link
+                                href="/dashboard"
+                                className="text-secondary-text"
+                                onClick={closeMobileMenu}
+                            >
+                                Dashboard
+                            </Link>
+                            <Link
+                                href="/account"
+                                className="text-secondary-text"
+                                onClick={closeMobileMenu}
+                            >
+                                Account
+                            </Link>
+                        </>
                     )}
                     {navItems.map((item) => (
                         <Link

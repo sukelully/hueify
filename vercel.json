@@ -1,5 +1,6 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
+    "buildCommand": "pnpm build:verified",
     "schedules": {
         "spotify-token-check": {
             "schedule": "0 9 * * *",

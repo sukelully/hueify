@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function HelpPage() {
     return (
         <div className="relative flex h-screen flex-col items-center overflow-y-auto px-6 pt-16">
@@ -11,6 +13,15 @@ export default function HelpPage() {
                         artwork.
                     </p>
                 </section>
+
+                <Image
+                    src="/help/color-sorting.png"
+                    alt="A playlist's album covers arranged by color in Hueify, running from pink through red to orange"
+                    width={2020}
+                    height={1760}
+                    sizes="(max-width: 816px) calc(100vw - 48px), 768px"
+                    className="border-border h-auto w-full rounded-xl border"
+                />
 
                 <section className="space-y-3">
                     <h2 className="text-xl font-semibold">How do I use it?</h2>

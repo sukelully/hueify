@@ -1,12 +1,23 @@
 import type { Metadata } from 'next';
 import { geistSans, geistMono, corben } from '@/lib/fonts';
-import Header from '@/components/Header/Header';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import { SourceLink } from '@/components/SourceLink';
-import './globals.css';
+import { themeScript } from '@/utils/theme';
+import '@/styles/globals.css';
 
 export const metadata: Metadata = {
     title: 'Hueify',
     description: 'Sort your Spotify playlists by color!',
+    manifest: '/manifest.json',
+    icons: {
+        icon: [
+            { url: '/favicon.ico', type: 'image/x-icon', sizes: '48x48' },
+            { url: '/favicon/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+            { url: '/favicon/icon-96x96.png', type: 'image/png', sizes: '96x96' },
+        ],
+        apple: { url: '/favicon/apple-icon.png', type: 'image/png', sizes: '180x180' },
+    },
 };
 
 export default async function RootLayout({
@@ -15,8 +26,9 @@ export default async function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="min-w-[280px] md:scroll-smooth">
+        <html lang="en" className="min-w-[280px] md:scroll-smooth" suppressHydrationWarning>
             <head>
+                <script dangerouslySetInnerHTML={{ __html: themeScript }} />
                 <meta name="apple-mobile-web-app-title" content="Hueify" />
                 <script
                     defer
@@ -29,6 +41,7 @@ export default async function RootLayout({
             >
                 <Header />
                 {children}
+                <Footer />
                 <SourceLink />
             </body>
         </html>
