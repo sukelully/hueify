@@ -79,7 +79,7 @@ Hueify sorts Spotify playlists by the dominant color of each track's artwork, th
     CRON_SECRET=
     ```
 
-    `SPOTIFY_REFRESH_TOKEN` belongs to the Spotify account that saves playlists for visitors who are not signed in. Spotify ends it 180 days after that account signs in, so set `SPOTIFY_REFRESH_TOKEN_ISSUED_AT` to the sign-in date (`YYYY-MM-DD`) and update both together.
+    `SPOTIFY_REFRESH_TOKEN` belongs to the Spotify account that saves playlists for visitors who are not signed in. Spotify ends it 180 days after that account signs in, so set `SPOTIFY_REFRESH_TOKEN_ISSUED_AT` to the sign-in date (`YYYY-MM-DD`) and update both together. The `account` table stores it encrypted, so copy its `refreshToken` and run `pbpaste | node scripts/decrypt-spotify-token.mjs` to get the value to use.
 
     `CRON_SECRET` is a random string of at least 16 characters. It protects the daily token check that Vercel runs from `vercel.json`.
 

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { APP_URL, SPOTIFY_URL } from './env.mjs';
-import { COLORS, PLAYLISTS } from './fixtures.mjs';
+import { COLORS, PLAYLISTS, trackUri } from './fixtures.mjs';
 import { artworkPng } from './png';
 
 type CreatedPlaylist = { id: string; name: string; owner: string; uris: string[] };
@@ -86,9 +86,7 @@ test('a signed-out visitor sorts a public playlist by color and saves it', async
     expect(popup.url()).toBe(`https://open.spotify.com/playlist/${created.id}`);
     expect(created.owner).toBe('guest');
     expect(created.name).toBe(`${PLAYLISTS.long.name} (Hueify)`);
-    expect(created.uris).toEqual(
-        tracks.map((name) => `spotify:track:${PLAYLISTS.long.id}-${name.split(' ')[1]}`)
-    );
+    expect(created.uris).toEqual(tracks.map((name) => trackUri(name.split(' ')[1])));
 });
 
 test('cancelling the confirmation saves nothing', async ({ page }) => {

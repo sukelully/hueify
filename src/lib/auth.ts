@@ -20,6 +20,11 @@ export const auth = betterAuth({
             ],
         },
     },
+    account: {
+        // Encrypted with BETTER_AUTH_SECRET. Tokens saved before this was on still work, and are
+        // encrypted the next time they're refreshed.
+        encryptOAuthTokens: true,
+    },
     session: {
         cookieCache: {
             enable: true,

@@ -120,3 +120,9 @@ test('the daily token check needs its secret and reports a working token', async
     expect(res.status()).toBe(200);
     expect(await res.json()).toMatchObject({ status: 'ok' });
 });
+
+test('pages cannot be framed by other sites', async ({ request }) => {
+    const headers = (await request.get('/')).headers();
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    expect(headers['x-frame-options']).toBe('DENY');
+});

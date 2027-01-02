@@ -2,7 +2,7 @@
 // unknown tokens, pages its results and limits how many tracks can be added at once.
 import { createServer } from 'node:http';
 import { SPOTIFY_PORT, TEST_ENV } from './env.mjs';
-import { COLORS, PLAYLISTS, USER, USER_PLAYLIST_COUNT } from './fixtures.mjs';
+import { COLORS, PLAYLISTS, USER, USER_PLAYLIST_COUNT, trackUri } from './fixtures.mjs';
 
 const TOKENS = { 'guest-access-token': 'guest', 'user-access-token': 'user' };
 
@@ -22,7 +22,7 @@ const trackAt = (playlistId, index) => {
     return {
         id: `${playlistId}-${index}`,
         name: `${color} ${index}`,
-        uri: `spotify:track:${playlistId}-${index}`,
+        uri: trackUri(index),
         type: 'track',
         artists: [{ id: 'artist', name: 'Test Artist' }],
         album: {
