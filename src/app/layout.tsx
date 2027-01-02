@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { geistSans, geistMono, corben } from '@/lib/fonts';
 import Header from '@/components/Header/Header';
+import Footer from '@/components/Footer';
 import { SourceLink } from '@/components/SourceLink';
 import './globals.css';
 
@@ -29,6 +30,7 @@ export default async function RootLayout({
             >
                 <Header />
                 {children}
+                <Footer />
                 <SourceLink />
             </body>
         </html>

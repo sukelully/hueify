@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import NextImage from 'next/image';
 import chroma from 'chroma-js';
 import { PlaylistResponse } from '@/types/spotify/playlist';
-import { createPlaylist, populatePlaylist } from '@/lib/actions';
+import { savePlaylist } from '@/lib/actions';
 import LoadingScreen from '@/components/LoadingScreen';
 import ConfirmSaveDialog from './ConfirmSaveDialog';
 import SortInfoDialog from './SortInfoDialog';
@@ -41,12 +41,11 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
     const newPlaylistName = `${playlist.name}${HUEIFY_NAME_SUFFIX}`;
 
     // Save playlist to Spotify
-    const savePlaylist = async () => {
+    const handleSave = async () => {
         setIsConfirming(false);
         setIsSaving(true);
         try {
-            const playlistId = await createPlaylist(newPlaylistName, playlist.id);
-            await populatePlaylist(playlistId, sortedTrackUris);
+            const playlistId = await savePlaylist(playlist.id, sortedTrackUris);
 
             window.open(`https://open.spotify.com/playlist/${playlistId}`, '_blank');
             router.push(session ? '/dashboard' : '/');
@@ -240,7 +239,7 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
                 <ConfirmSaveDialog
                     playlistName={newPlaylistName}
                     trackCount={sortedTrackUris.length}
-                    onConfirm={savePlaylist}
+                    onConfirm={handleSave}
                     onCancel={() => setIsConfirming(false)}
                 />
             )}

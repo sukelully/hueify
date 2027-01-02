@@ -20,7 +20,23 @@ export const auth = betterAuth({
             ],
         },
     },
+    account: {
+        // Encrypted with BETTER_AUTH_SECRET. Tokens saved before this was on still work, and are
+        // encrypted the next time they're refreshed.
+        encryptOAuthTokens: true,
+    },
+    user: {
+        deleteUser: {
+            enabled: true,
+            // Accounts and sessions go with the user, but the run log would only lose its user ID
+            beforeDelete: async (user) => {
+                await prisma.hueifyRun.deleteMany({ where: { userId: user.id } });
+            },
+        },
+    },
     session: {
+        // Otherwise deleting an account fails unless the user signed in within the last day
+        freshAge: 0,
         cookieCache: {
             enable: true,
             maxAge: 5 * 60,

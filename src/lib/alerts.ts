@@ -5,7 +5,7 @@ const ALERT_FROM = 'Hueify <onboarding@resend.dev>';
 const ALERT_TO = 'luke@sukelully.dev';
 
 const RENEWAL_STEPS =
-    'To renew it, sign in to Hueify as the dummy account, copy its refreshToken from the account table, then update SPOTIFY_REFRESH_TOKEN and SPOTIFY_REFRESH_TOKEN_ISSUED_AT in Vercel and redeploy.';
+    'To renew it, sign in to Hueify as the dummy account, copy its refreshToken from the account table, decrypt it with scripts/decrypt-spotify-token.mjs, then update SPOTIFY_REFRESH_TOKEN and SPOTIFY_REFRESH_TOKEN_ISSUED_AT in Vercel and redeploy.';
 
 // Resend drops repeats of the same key for 24 hours, which limits each alert to one a day.
 // Returns whether the alert was accepted, and never throws.

@@ -107,6 +107,13 @@ export default function Header() {
                                             >
                                                 Dashboard
                                             </Link>
+                                            <Link
+                                                href="/account"
+                                                onClick={() => setDropdownMenuOpen(false)}
+                                                className="hover:bg-white-active active:bg-white-active dark:hover:bg-neutral rounded-lg px-3 py-2 transition-colors duration-300"
+                                            >
+                                                Account
+                                            </Link>
                                             <hr className="my-2 border-gray-200 dark:border-gray-700" />
                                             <SignOutBtn
                                                 onClick={() => setDropdownMenuOpen(false)}
@@ -139,13 +146,22 @@ export default function Header() {
                 <nav className="flex min-h-screen flex-col gap-4 py-8">
                     <hr className="border-gray-200 dark:border-gray-700" />
                     {session && (
-                        <Link
-                            href="/dashboard"
-                            className="text-secondary-text"
-                            onClick={closeMobileMenu}
-                        >
-                            Dashboard
-                        </Link>
+                        <>
+                            <Link
+                                href="/dashboard"
+                                className="text-secondary-text"
+                                onClick={closeMobileMenu}
+                            >
+                                Dashboard
+                            </Link>
+                            <Link
+                                href="/account"
+                                className="text-secondary-text"
+                                onClick={closeMobileMenu}
+                            >
+                                Account
+                            </Link>
+                        </>
                     )}
                     {navItems.map((item) => (
                         <Link

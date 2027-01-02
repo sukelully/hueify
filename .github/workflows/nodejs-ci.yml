@@ -9,6 +9,9 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,7 +42,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
         env:
-            DATABASE_URL: ${{ secrets.DATABASE_URL }}
+            DATABASE_URL: postgresql://unused:unused@127.0.0.1:5432/unused # Only has to be set
 
       - name: Run ESLint
         run: pnpm run lint
@@ -50,5 +53,5 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Build Next.js
-        run: pnpm build
+      - name: Build Next.js and run end-to-end tests
+        run: pnpm test:e2e
