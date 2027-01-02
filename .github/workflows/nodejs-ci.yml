@@ -50,5 +50,5 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Build Next.js
-        run: pnpm build
+      - name: Build Next.js and run end-to-end tests
+        run: pnpm test:e2e

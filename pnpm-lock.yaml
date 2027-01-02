@@ -226,13 +226,13 @@ importers:
         version: 4.0.0
       better-auth:
         specifier: ^1.7.31
-        version: 1.7.31(@prisma/client@7.1.0(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(typescript@5.9.3))(mysql2@3.15.3)(next@15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(pg@8.16.3)(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0(supports-color@7.2.0))(lightningcss@1.30.2)(supports-color@7.2.0)(yaml@2.8.2))
+        version: 1.7.31(@prisma/client@7.1.0(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(typescript@5.9.3))(mysql2@3.15.3)(next@15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(@playwright/test@1.66.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(pg@8.16.3)(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0(supports-color@7.2.0))(lightningcss@1.30.2)(supports-color@7.2.0)(yaml@2.8.2))
       chroma-js:
         specifier: ^3.2.0
         version: 3.2.0
       next:
         specifier: ^15.5.24
-        version: 15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+        version: 15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(@playwright/test@1.66.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       node-vibrant:
         specifier: ^4.0.3
         version: 4.0.3
@@ -249,9 +249,18 @@ importers:
         specifier: ^6.51.3
         version: 6.51.3
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: ^0.6.4
+        version: 0.6.4
+      '@electric-sql/pglite-socket':
+        specifier: ^0.3.5
+        version: 0.3.5(@electric-sql/pglite-age@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_hashids@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_ivm@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_textsearch@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_uuidv7@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pgtap@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pgvector@0.2.0(@electric-sql/pglite@0.6.4))(@electric-sql/pglite@0.6.4)
       '@eslint/eslintrc':
         specifier: ^3.3.3
         version: 3.3.3(supports-color@7.2.0)
+      '@playwright/test':
+        specifier: ^1.66.1
+        version: 1.66.1
       '@tailwindcss/postcss':
         specifier: ^4.1.17
         version: 4.1.17
@@ -547,11 +556,59 @@ packages:
     resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
     engines: {node: '>=18'}
 
+  '@electric-sql/pglite-age@0.1.4':
+    resolution: {integrity: sha512-MipiNjYS4FC5i/lxo5sl0eItjAw4h8/bBUYWm1DqUkEjtUsW4Jdd4YjPusjJ5HaEcuIcOatt7ZX6IpBw4bInQw==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_hashids@0.1.4':
+    resolution: {integrity: sha512-kvkRgWnJUa2sf+49EoRuWE2/UMtcVgnj1cSzDT3foLGU+06mnX8lW9xnyzXBPv6+sAFUGtULmsf9bXMVUy2n3Q==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_ivm@0.1.4':
+    resolution: {integrity: sha512-voGOcKhMAKhqkYxpRNpLrR/WNxcFn/76B5Y2uQkq40IRfrEjBu9jjv1OVikYCJ2JAmt1ynItFAdYLtKXELlZ+Q==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_textsearch@0.1.4':
+    resolution: {integrity: sha512-R6IkXjErm5CueEHyg5ohDRGJPETgCptDzc9EWo69MA12FMIcRrBTcCzZ5LqTKq5NND9fRD9qdDrBVxNbluxf9A==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_uuidv7@0.1.4':
+    resolution: {integrity: sha512-hA4usW9v0UnRDXillwy/K+M91H2qrO9ofNpZZ/ieMHw3yTSfod7ezjSoPLEdvaQlg+B3J1dGb+6aCCSWJ7uJwg==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pgtap@0.1.4':
+    resolution: {integrity: sha512-SQD7K3LN7b3ELDsRKV9lBymrg0iMkfDs4gAXycoZeT8ndN2pSrXFzIFj3nrxlQhwPWEYjRj49LGMtyuWw6xHIA==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pgvector@0.2.0':
+    resolution: {integrity: sha512-hxe3TALnZek72lDKIeCstM1PJ+/8Jv/rhRYwhO+P4hBJELJzBGqkbOipgZNxfGhEqu46uRHLl2dmVydl1xhLlQ==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
   '@electric-sql/pglite-socket@0.0.6':
     resolution: {integrity: sha512-6RjmgzphIHIBA4NrMGJsjNWK4pu+bCWJlEWlwcxFTVY3WT86dFpKwbZaGWZV6C5Rd7sCk1Z0CI76QEfukLAUXw==}
     hasBin: true
     peerDependencies:
       '@electric-sql/pglite': 0.3.2
+
+  '@electric-sql/pglite-socket@0.3.5':
+    resolution: {integrity: sha512-gJqvTtBGqsrfXXbu/BTzooIbrGhny5uBJYXHQpR00fkTN6GMTy+gMxN70SkSBkJ79vwOM5Kq9RCIjsNLVTOzTg==}
+    hasBin: true
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+      '@electric-sql/pglite-age': 0.1.4
+      '@electric-sql/pglite-pg_hashids': 0.1.4
+      '@electric-sql/pglite-pg_ivm': 0.1.4
+      '@electric-sql/pglite-pg_textsearch': 0.1.4
+      '@electric-sql/pglite-pg_uuidv7': 0.1.4
+      '@electric-sql/pglite-pgtap': 0.1.4
+      '@electric-sql/pglite-pgvector': 0.2.0
 
   '@electric-sql/pglite-tools@0.2.7':
     resolution: {integrity: sha512-9dAccClqxx4cZB+Ar9B+FZ5WgxDc/Xvl9DPrTWv+dYTf0YNubLzi4wHHRGRGhrJv15XwnyKcGOZAP1VXSneSUg==}
@@ -560,6 +617,9 @@ packages:
 
   '@electric-sql/pglite@0.3.2':
     resolution: {integrity: sha512-zfWWa+V2ViDCY/cmUfRqeWY1yLto+EpxjXnZzenB1TyxsTiXaTWeZFIZw6mac52BsuQm0RjCnisjBtdBaXOI6w==}
+
+  '@electric-sql/pglite@0.6.4':
+    resolution: {integrity: sha512-iRuBmkwJ0/vjJ9YQDJC1kk5s1eZI+hiNE9bvLXF7FaO0nvLyYc31l4sek+oDmBkBYz8rJp/XK6gg3SnTdNs0vQ==}
 
   '@emnapi/core@1.7.1':
     resolution: {integrity: sha512-o1uhUASyo921r2XtHYOHy7gdkGLge8ghBEQHMWmyJFoXlpU58kIrhhN3w26lpQb6dspetweapMn2CSNwQ8I4wg==}
@@ -1195,6 +1255,11 @@ packages:
   '@nolyfill/is-core-module@1.0.39':
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
+
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@prisma/adapter-pg@7.1.0':
     resolution: {integrity: sha512-DSAnUwkKfX4bUzhkrjGN4IBQzwg0nvFw2W17H0Oa532I5w9nLtTJ9mAEGDs1nUBEGRAsa0c7qsf8CSgfJ4DsBQ==}
@@ -3271,6 +3336,16 @@ packages:
   pkg-types@2.3.0:
     resolution: {integrity: sha512-SIqCzDRg0s9npO5XQ3tNZioRY1uK06lA41ynBC1YmFTmnY6FjUjVt6s4LoADmwoig1qqD0oK8h1p/8mlMx8Oig==}
 
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   pngjs@3.4.0:
     resolution: {integrity: sha512-NCrCHhWmnQklfH4MtJMRjZ2a8c80qXeMlQMv2uVp9ISJMTt562SbGd6n2oq0PaPgKm7Z6pL9E2UlLIhC+SHL3w==}
     engines: {node: '>=4.0.0'}
@@ -4310,15 +4385,56 @@ snapshots:
 
   '@csstools/css-tokenizer@3.0.4': {}
 
+  '@electric-sql/pglite-age@0.1.4(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_hashids@0.1.4(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_ivm@0.1.4(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_textsearch@0.1.4(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pg_uuidv7@0.1.4(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pgtap@0.1.4(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite-pgvector@0.2.0(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
   '@electric-sql/pglite-socket@0.0.6(@electric-sql/pglite@0.3.2)':
     dependencies:
       '@electric-sql/pglite': 0.3.2
+
+  '@electric-sql/pglite-socket@0.3.5(@electric-sql/pglite-age@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_hashids@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_ivm@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_textsearch@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pg_uuidv7@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pgtap@0.1.4(@electric-sql/pglite@0.6.4))(@electric-sql/pglite-pgvector@0.2.0(@electric-sql/pglite@0.6.4))(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+      '@electric-sql/pglite-age': 0.1.4(@electric-sql/pglite@0.6.4)
+      '@electric-sql/pglite-pg_hashids': 0.1.4(@electric-sql/pglite@0.6.4)
+      '@electric-sql/pglite-pg_ivm': 0.1.4(@electric-sql/pglite@0.6.4)
+      '@electric-sql/pglite-pg_textsearch': 0.1.4(@electric-sql/pglite@0.6.4)
+      '@electric-sql/pglite-pg_uuidv7': 0.1.4(@electric-sql/pglite@0.6.4)
+      '@electric-sql/pglite-pgtap': 0.1.4(@electric-sql/pglite@0.6.4)
+      '@electric-sql/pglite-pgvector': 0.2.0(@electric-sql/pglite@0.6.4)
 
   '@electric-sql/pglite-tools@0.2.7(@electric-sql/pglite@0.3.2)':
     dependencies:
       '@electric-sql/pglite': 0.3.2
 
   '@electric-sql/pglite@0.3.2': {}
+
+  '@electric-sql/pglite@0.6.4': {}
 
   '@emnapi/core@1.7.1':
     dependencies:
@@ -4795,6 +4911,10 @@ snapshots:
       fastq: 1.19.1
 
   '@nolyfill/is-core-module@1.0.39': {}
+
+  '@playwright/test@1.66.1':
+    dependencies:
+      playwright: 1.66.1
 
   '@prisma/adapter-pg@7.1.0':
     dependencies:
@@ -5514,7 +5634,7 @@ snapshots:
 
   baseline-browser-mapping@2.9.3: {}
 
-  better-auth@1.7.31(@prisma/client@7.1.0(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(typescript@5.9.3))(mysql2@3.15.3)(next@15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(pg@8.16.3)(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0(supports-color@7.2.0))(lightningcss@1.30.2)(supports-color@7.2.0)(yaml@2.8.2)):
+  better-auth@1.7.31(@prisma/client@7.1.0(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(typescript@5.9.3))(mysql2@3.15.3)(next@15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(@playwright/test@1.66.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(pg@8.16.3)(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0(supports-color@7.2.0))(lightningcss@1.30.2)(supports-color@7.2.0)(yaml@2.8.2)):
     dependencies:
       '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
       '@better-auth/drizzle-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)
@@ -5536,7 +5656,7 @@ snapshots:
     optionalDependencies:
       '@prisma/client': 7.1.0(prisma@7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3))(typescript@5.9.3)
       mysql2: 3.15.3
-      next: 15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      next: 15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(@playwright/test@1.66.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       pg: 8.16.3
       prisma: 7.1.0(@types/react@19.2.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3)
       react: 19.1.0
@@ -6826,7 +6946,7 @@ snapshots:
       iota-array: 1.0.0
       is-buffer: 1.1.6
 
-  next@15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
+  next@15.5.31(@babel/core@7.28.5(supports-color@7.2.0))(@playwright/test@1.66.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
       '@next/env': 15.5.31
       '@swc/helpers': 0.5.15
@@ -6844,6 +6964,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 15.5.31
       '@next/swc-win32-arm64-msvc': 15.5.31
       '@next/swc-win32-x64-msvc': 15.5.31
+      '@playwright/test': 1.66.1
       sharp: 0.34.5
     transitivePeerDependencies:
       - '@babel/core'
@@ -7025,6 +7146,12 @@ snapshots:
       confbox: 0.2.2
       exsolve: 1.0.8
       pathe: 2.0.3
+
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
 
   pngjs@3.4.0: {}
 

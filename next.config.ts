@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+    // The browser tests build to their own folder so they don't disturb a running dev server
+    distDir: process.env.NEXT_DIST_DIR || '.next',
     images: {
         remotePatterns: [
             {
