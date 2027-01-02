@@ -87,6 +87,20 @@ describe('access', () => {
         expect(request(0).token).toBe('Bearer user-token');
         expect(mocks.getGuestAccessToken).not.toHaveBeenCalled();
     });
+
+    test("only caches what visitors see, so nothing outlives a user's account", async () => {
+        mocks.fetch.mockImplementation(async () => reply({ total: 0, items: [] }));
+        await getPlaylist(PLAYLIST_ID);
+        expect(mocks.fetch.mock.calls[0][1]).toMatchObject({ next: { revalidate: 3600 } });
+
+        signIn();
+        await getPlaylist(PLAYLIST_ID);
+        await getUserPlaylists();
+        for (const [, options] of mocks.fetch.mock.calls.slice(1)) {
+            expect(options).toMatchObject({ cache: 'no-store' });
+            expect(options).not.toHaveProperty('next');
+        }
+    });
 });
 
 describe('playlist IDs', () => {

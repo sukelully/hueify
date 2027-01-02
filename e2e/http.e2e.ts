@@ -24,7 +24,7 @@ const cookiesFrom = (res: { headersArray(): { name: string; value: string }[] })
         .map(({ value }) => value.split(';')[0])
         .join('; ');
 
-for (const path of ['/', '/help', '/signin']) {
+for (const path of ['/', '/help', '/signin', '/privacy', '/terms']) {
     test(`${path} loads`, async ({ request }) => {
         const res = await request.get(path);
         expect(res.status()).toBe(200);
@@ -108,6 +108,18 @@ test.describe('Spotify sign-in', () => {
         expect(res.status()).toBe(307);
         expect(res.headers().location).toMatch(/\/signin$/);
     });
+});
+
+test('the account page needs a session', async ({ request }) => {
+    const res = await request.get('/account', { maxRedirects: 0 });
+    expect(res.status()).toBe(307);
+    expect(res.headers().location).toMatch(/\/signin$/);
+});
+
+test('the sign-in page links to the terms and privacy policy', async ({ request }) => {
+    const html = await (await request.get('/signin')).text();
+    expect(html).toContain('href="/terms"');
+    expect(html).toContain('href="/privacy"');
 });
 
 test('the daily token check needs its secret and reports a working token', async ({ request }) => {

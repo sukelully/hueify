@@ -65,9 +65,10 @@ async function getUserAccessToken(): Promise<string | null> {
 
 // Get user access token if signed in, otherwise use Hueify account token if not
 async function getAccessToken(): Promise<string> {
-    const userAccessToken = await getUserAccessToken();
-    if (userAccessToken) return userAccessToken;
+    return (await getUserAccessToken()) ?? (await getGuestToken());
+}
 
+async function getGuestToken(): Promise<string> {
     try {
         return await getGuestAccessToken();
     } catch (error) {
@@ -102,7 +103,8 @@ async function getPlaylistsPage(
         `https://api.spotify.com/v1/me/playlists?offset=${offset}&limit=${limit}`,
         {
             headers: { Authorization: `Bearer ${accessToken}` },
-            next: { revalidate: 60 },
+            // Cached responses would outlive the user's data if they delete their account
+            cache: 'no-store',
         }
     );
 
@@ -140,11 +142,13 @@ export async function getUserPlaylists(): Promise<DashboardPlaylist[]> {
 // Fetch playlist info
 export async function getPlaylist(playlistId: string): Promise<PlaylistResponse> {
     assertSpotifyId(playlistId);
-    const accessToken = await getAccessToken();
+    const userAccessToken = await getUserAccessToken();
+    const accessToken = userAccessToken ?? (await getGuestToken());
 
     const res = await spotifyFetch(`https://api.spotify.com/v1/playlists/${playlistId}`, {
         headers: { Authorization: `Bearer ${accessToken}` },
-        next: { revalidate: 3600 },
+        // Only cache public playlists, never what a user can see with their own account
+        ...(userAccessToken ? { cache: 'no-store' } : { next: { revalidate: 3600 } }),
     });
 
     if (!res.ok) {

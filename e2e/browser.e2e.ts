@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { APP_URL, SPOTIFY_URL } from './env.mjs';
+import { Client } from 'pg';
+import { APP_URL, SPOTIFY_URL, TEST_ENV } from './env.mjs';
 import { COLORS, PLAYLISTS, trackUri } from './fixtures.mjs';
 import { artworkPng } from './png';
 
@@ -140,4 +141,56 @@ test('a signed-in user saves to their own account', async ({ page }) => {
     const [created] = await createdPlaylists(page);
     expect(created.owner).toBe('user');
     expect(created.uris).toHaveLength(PLAYLISTS.long.trackCount);
+});
+
+test('a user disconnects Spotify and deletes their data', async ({ page, browser }) => {
+    const db = new Client({ connectionString: TEST_ENV.DATABASE_URL });
+    await db.connect();
+    const count = async (table: string, where = 'true') =>
+        Number((await db.query(`SELECT count(*) FROM "${table}" WHERE ${where}`)).rows[0].count);
+
+    try {
+        // A visitor's run, which has to survive
+        await page.goto(`/playlist/${PLAYLISTS.long.id}`);
+        await save(page);
+        await expect(page).toHaveURL('/');
+        const visitorRuns = await count('hueify_run', '"userId" IS NULL');
+        expect(visitorRuns).toBeGreaterThan(0);
+
+        await signIn(page);
+        await page.goto(`/playlist/${PLAYLISTS.long.id}`);
+        await save(page);
+        await expect(page).toHaveURL('/dashboard');
+        expect(await count('hueify_run', '"userId" IS NOT NULL')).toBeGreaterThan(0);
+        // Deleting has to work long after signing in
+        await db.query(`UPDATE "session" SET "createdAt" = now() - interval '5 days'`);
+
+        // The same user, still signed in somewhere else
+        const otherDevice = await browser.newContext({
+            storageState: await page.context().storageState(),
+        });
+
+        await page.getByRole('button', { name: 'T', exact: true }).click();
+        await page.getByRole('link', { name: 'Account' }).click();
+        await expect(page.getByText('testy@example.com')).toBeVisible();
+
+        await page.getByRole('button', { name: 'Disconnect and delete my data' }).click();
+        await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+        expect(await count('user')).toBe(1);
+
+        await page.getByRole('button', { name: 'Disconnect and delete my data' }).click();
+        await page.getByRole('button', { name: 'Delete my data', exact: true }).click();
+        await expect(page.getByText('Your data has been deleted')).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+
+        for (const table of ['user', 'account', 'session']) expect(await count(table)).toBe(0);
+        expect(await count('hueify_run')).toBe(visitorRuns);
+
+        const otherPage = await otherDevice.newPage();
+        await otherPage.goto(`${APP_URL}/account`);
+        await expect(otherPage).toHaveURL(/\/signin$/);
+        await otherDevice.close();
+    } finally {
+        await db.end();
+    }
 });
