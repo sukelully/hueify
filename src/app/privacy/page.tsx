@@ -4,8 +4,8 @@ import { ContactLink, LegalPage, LegalSection } from '@/components/LegalPage';
 
 export const metadata: Metadata = { title: 'Privacy Policy | Hueify' };
 
-// Keep this in step with the code: the Prisma schema, auth.ts, actions.ts, alerts.ts, greeting.ts
-// and the analytics script in layout.tsx
+// Keep this in step with the code: the Prisma schema, auth.ts, actions.ts, alerts.ts, greeting.ts,
+// theme.ts and the analytics script in layout.tsx
 export default function PrivacyPage() {
     return (
         <LegalPage title="Privacy Policy" updated="2 January 2027">
@@ -84,6 +84,10 @@ export default function PrivacyPage() {
                     protects the sign-in itself, and another keeps you signed in for up to 7 days
                     after your last visit. You can block or delete cookies in your browser&apos;s
                     settings, but signing in won&apos;t work without them.
+                </p>
+                <p>
+                    If you use the light and dark mode button, your choice is kept in your
+                    browser&apos;s local storage and never leaves your browser.
                 </p>
                 <p>
                     The dashboard also remembers which greeting it last showed you, in your

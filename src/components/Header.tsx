@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { authClient } from '@/lib/auth-client';
 import PublicSignInBtn from './PublicSignInBtn';
 import SignOutBtn from './SignOutBtn';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
     const { data: session } = authClient.useSession();
@@ -53,7 +54,7 @@ export default function Header() {
                 </Link>
 
                 {/* Right side (nav + auth) */}
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3 md:gap-6">
                     {/* Desktop nav */}
                     <nav className="hidden items-center gap-6 md:flex">
                         {navItems.map((item) => (
@@ -62,6 +63,8 @@ export default function Header() {
                             </Link>
                         ))}
                     </nav>
+
+                    <ThemeToggle />
 
                     {/* Mobile menu toggle */}
                     <button

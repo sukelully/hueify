@@ -3,6 +3,7 @@ import { geistSans, geistMono, corben } from '@/lib/fonts';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SourceLink } from '@/components/SourceLink';
+import { themeScript } from '@/utils/theme';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
@@ -25,8 +26,9 @@ export default async function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="min-w-[280px] md:scroll-smooth">
+        <html lang="en" className="min-w-[280px] md:scroll-smooth" suppressHydrationWarning>
             <head>
+                <script dangerouslySetInnerHTML={{ __html: themeScript }} />
                 <meta name="apple-mobile-web-app-title" content="Hueify" />
                 <script
                     defer

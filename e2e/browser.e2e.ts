@@ -194,3 +194,37 @@ test('a user disconnects Spotify and deletes their data', async ({ page, browser
         await db.end();
     }
 });
+
+test.describe('the theme button', () => {
+    test.use({ colorScheme: 'light' });
+
+    const background = (page: Page) =>
+        page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const LIGHT = 'rgb(248, 248, 248)';
+    const DARK = 'rgb(10, 10, 10)';
+
+    test('keeps the chosen theme after a reload', async ({ page }) => {
+        await page.goto('/');
+        expect(await background(page)).toBe(LIGHT);
+
+        await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+        expect(await background(page)).toBe(DARK);
+
+        await page.reload();
+        expect(await background(page)).toBe(DARK);
+        await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
+    });
+
+    test('follows the device again once the choice matches it', async ({ page }) => {
+        await page.goto('/');
+        await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+        await page.getByRole('button', { name: 'Switch to light mode' }).click();
+        expect(await background(page)).toBe(LIGHT);
+
+        await page.emulateMedia({ colorScheme: 'dark' });
+        expect(await background(page)).toBe(DARK);
+
+        await page.getByRole('button', { name: 'Switch to light mode' }).click();
+        expect(await background(page)).toBe(LIGHT);
+    });
+});
