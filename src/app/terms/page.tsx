@@ -67,20 +67,6 @@ export default function TermsPage() {
                 </ul>
             </LegalSection>
 
-            <LegalSection title="No guarantees">
-                <p>
-                    Hueify is provided as it is. It may have mistakes, change, or stop working at
-                    any time, including when Spotify changes its platform. As far as the law allows,
-                    Luke Sullivan isn&apos;t liable for losses that come from using Hueify or from
-                    it being unavailable.
-                </p>
-                <p>
-                    Nothing in these terms limits liability that can&apos;t legally be limited, such
-                    as for fraud or for death or injury caused by negligence, or takes away your
-                    rights as a consumer.
-                </p>
-            </LegalSection>
-
             <LegalSection title="Ending this agreement">
                 <p>
                     You can stop using Hueify at any time, and delete your data from your{' '}

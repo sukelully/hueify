@@ -91,7 +91,7 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                     Umami doesn&apos;t use cookies, and no one else is allowed to set cookies
-                    through Hueify. There are no ads or advertising trackers.
+                    through Hueify.
                 </p>
             </LegalSection>
 
