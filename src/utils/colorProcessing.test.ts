@@ -1,13 +1,14 @@
 import { getArtworkUrl, limitOnePerAlbum } from './colorProcessing';
 import { expect, test } from 'vitest';
+import { EpisodeObject, TrackObject } from '@/types/spotify/playlist';
 
 test('getArtworkUrl returns fallback if no images', () => {
-    const track = { album: { images: [] } } as any;
+    const track = { album: { images: [] } } as unknown as TrackObject;
     expect(getArtworkUrl(track)).toBe('/spotify/spotify-green.png');
 });
 
 test('getArtwork throws error with incorrect index', () => {
-    const track = { album: { images: [] } } as any;
+    const track = { album: { images: [] } } as unknown as TrackObject;
     expect(() => getArtworkUrl(track, 3)).toThrow(Error);
     expect(() => getArtworkUrl(track, 3)).toThrow('Artwork index out of range');
 });
@@ -98,7 +99,9 @@ const trackResponseSample = {
 
 test('limitOnePerAlbum keeps first track per album and all episodes', () => {
     const t = (id: string, albumId?: string) =>
-        ({ track: albumId ? { id, album: { id: albumId } } : { id } }) as any;
+        ({ track: albumId ? { id, album: { id: albumId } } : { id } }) as unknown as {
+            track: TrackObject | EpisodeObject;
+        };
     const items = [t('1', 'a'), t('2', 'a'), t('3', 'b'), t('4'), t('5')];
     expect(limitOnePerAlbum(items).map((i) => i.track.id)).toEqual(['1', '3', '4', '5']);
 });
