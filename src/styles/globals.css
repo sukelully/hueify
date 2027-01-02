@@ -1,5 +1,17 @@
 @import 'tailwindcss';
 
+/* Follows the device unless the header toggle has set data-theme on <html> */
+@custom-variant dark {
+    @media (prefers-color-scheme: dark) {
+        &:where(:not([data-theme='light'], [data-theme='light'] *)) {
+            @slot;
+        }
+    }
+    &:where([data-theme='dark'], [data-theme='dark'] *) {
+        @slot;
+    }
+}
+
 :root {
     --background: #f8f8f8;
     --foreground: #171717;
@@ -46,8 +58,8 @@
     --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
+:root {
+    @variant dark {
         --background: #0a0a0a;
         --foreground: #ededed;
         --primary: #1ed661;
@@ -101,8 +113,8 @@ body {
     @apply hover:text-foreground block w-full cursor-pointer px-4 py-2 text-left text-gray-800 duration-300 hover:bg-neutral-100 active:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:active:bg-neutral-800;
 }
 
-@media (prefers-color-scheme: dark) {
-    .sign-in-btn img {
+.sign-in-btn img {
+    @variant dark {
         content: url('/spotify/spotify-black.png');
     }
 }
