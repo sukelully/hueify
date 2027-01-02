@@ -6,6 +6,8 @@
     --primary: #1ed661;
     --primary-foreground: #0a0a0a;
     --primary-hover: #3feb7a;
+    /* Middle of the logo gradient in Header.tsx */
+    --logo-blue: #6c8ec7;
     --black-active: #404040;
     --white-active: #ededed;
     --grad-1: #2563eb;
@@ -51,6 +53,7 @@
         --primary: #1ed661;
         --primary-foreground: #0a0a0a;
         --primary-hover: #3feb7a;
+        --logo-blue: #4c6ea7;
         --secondary-text: #a1a1a1;
         --header-grad: #0a0a0a;
         --white-active: #404040;
@@ -66,11 +69,12 @@
 }
 
 html {
+    accent-color: var(--logo-blue);
     scroll-behavior: smooth;
 }
 
 :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--logo-blue);
     outline-offset: 2px;
 }
 

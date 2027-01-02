@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { MIN_TRACKS } from '@/lib/constants';
 
 export default function Home() {
     const [inputValue, setInputValue] = useState('');
@@ -28,7 +29,7 @@ export default function Home() {
                 <div className="from-background pointer-events-none absolute inset-0 bg-linear-to-l to-transparent to-5%"></div>
             </div>
 
-            <div className="mt-8 max-w-xl">
+            <div className="mt-14 max-w-xl md:mt-16">
                 <p className="text-gray-800 md:text-xl dark:text-gray-200">
                     Add a little{' '}
                     <span className="relative font-bold">
@@ -56,6 +57,23 @@ export default function Home() {
                     </button>
                 </div>
             </div>
+
+            <p role="note" className="text-secondary-text mt-4 flex items-center gap-2 text-sm">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    className="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-5M12 8h.01" />
+                </svg>
+                Playlists need at least {MIN_TRACKS} tracks to create a suitable gradient.
+            </p>
         </div>
     );
 }

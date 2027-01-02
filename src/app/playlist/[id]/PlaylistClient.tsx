@@ -1,20 +1,22 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useDeferredValue } from 'react';
 import { useRouter } from 'next/navigation';
 import NextImage from 'next/image';
+import chroma from 'chroma-js';
 import { PlaylistResponse } from '@/types/spotify/playlist';
 import { createPlaylist, populatePlaylist } from '@/lib/actions';
 import LoadingScreen from '@/components/LoadingScreen';
 import ConfirmSaveDialog from './ConfirmSaveDialog';
+import SortInfoDialog from './SortInfoDialog';
 import { useProcessTracks } from '@/hooks/useProcessTracks';
-import { getLCH, getArtworkUrl, limitOnePerAlbum } from '@/utils/colorProcessing';
+import { getArtworkUrl, limitOnePerAlbum } from '@/utils/colorProcessing';
 import type { ProcessedTrack } from '@/utils/colorProcessing';
+import { SORT_MODES, sortByColor } from '@/utils/colorSorting';
+import type { SortMode } from '@/utils/colorSorting';
 import type { Session } from '@/lib/auth';
 import { HUEIFY_NAME_SUFFIX } from '@/utils/hueified';
-
-const HUE_BUCKET = 15;
-const CHROMA_BUCKET = 10;
+import { MAX_TRACKS, MIN_TRACKS } from '@/lib/constants';
 
 type PlaylistClientProps = {
     playlist: PlaylistResponse;
@@ -22,12 +24,19 @@ type PlaylistClientProps = {
 };
 
 export default function PlaylistClient({ playlist, session }: PlaylistClientProps) {
-    const { processedTracks, isLoading } = useProcessTracks(playlist.id);
+    const trackTotal = playlist.items?.total ?? 0;
+    const isTooLong = trackTotal > MAX_TRACKS;
+    const { processedTracks, isLoading } = useProcessTracks(playlist.id, !isTooLong);
     const [manualColors, setManualColors] = useState<Record<string, [number, number, number]>>({});
     const [activeTrackId, setActiveTrackId] = useState<string | null>(null);
     const [isSaving, setIsSaving] = useState(false);
     const [onePerAlbum, setOnePerAlbum] = useState(false);
+    const [sortMode, setSortMode] = useState<SortMode>('rainbow');
+    const [startColor, setStartColor] = useState<[number, number, number] | null>(null);
+    // Dragging in the color picker fires constantly, so let the sort lag behind it
+    const deferredStartColor = useDeferredValue(startColor);
     const [isConfirming, setIsConfirming] = useState(false);
+    const [isSortInfoOpen, setIsSortInfoOpen] = useState(false);
     const router = useRouter();
     const newPlaylistName = `${playlist.name}${HUEIFY_NAME_SUFFIX}`;
 
@@ -52,27 +61,17 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
     const getColor = (item: ProcessedTrack): [number, number, number] =>
         manualColors[getArtworkUrl(item.track, 1)] ?? item.dominantColor;
 
-    // Sort tracks by bucketed LCH hue, then chroma, then lightness (consistent total order)
     const sortedTracks = useMemo(() => {
+        // Tracks arrive in batches, so wait for the last one instead of sorting each time
+        if (isLoading) return [];
         const visible = onePerAlbum ? limitOnePerAlbum(processedTracks) : processedTracks;
-
-        const keyed = visible.map((item) => {
-            const [l, c, h] = getLCH(
-                manualColors[getArtworkUrl(item.track, 1)] ?? item.dominantColor
-            );
-            const achromatic = isNaN(h) || c < 5;
-            return {
-                item,
-                hue: achromatic ? Math.round(360 / HUE_BUCKET) : Math.round(h / HUE_BUCKET),
-                chroma: Math.round(c / CHROMA_BUCKET),
-                l,
-            };
-        });
-
-        return keyed
-            .sort((a, b) => a.hue - b.hue || b.chroma - a.chroma || b.l - a.l)
-            .map((k) => k.item);
-    }, [processedTracks, manualColors, onePerAlbum]);
+        return sortByColor(
+            visible,
+            (item) => manualColors[getArtworkUrl(item.track, 1)] ?? item.dominantColor,
+            sortMode,
+            deferredStartColor
+        );
+    }, [processedTracks, manualColors, onePerAlbum, sortMode, deferredStartColor, isLoading]);
 
     const sortedTrackUris = useMemo(
         () =>
@@ -82,10 +81,27 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
         [sortedTracks]
     );
 
+    if (isTooLong) {
+        return (
+            <div className="mt-14 flex h-full w-full flex-col items-center justify-center p-4 md:mt-1">
+                <div className="flex max-w-md flex-col items-center text-center">
+                    <h1 className="font-corben mb-4 text-xl font-bold">
+                        That&apos;s a lot of music...
+                    </h1>
+                    <p className="text-sm text-gray-600 md:text-base dark:text-gray-400">
+                        Hueify can sort playlists of up to {MAX_TRACKS.toLocaleString('en')} tracks,
+                        and this one has {trackTotal.toLocaleString('en')}. Split it into smaller
+                        playlists and try again!
+                    </p>
+                </div>
+            </div>
+        );
+    }
+
     if (isLoading || isSaving)
         return <LoadingScreen message={isSaving ? 'Saving playlist...' : null} />;
 
-    if ((playlist.items?.items.length ?? 0) < 30) {
+    if ((playlist.items?.items.length ?? 0) < MIN_TRACKS) {
         return (
             <div className="mt-14 flex h-full w-full flex-col items-center justify-center p-4 md:mt-1">
                 <div className="flex max-w-md flex-col items-center text-center">
@@ -93,8 +109,8 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
                         Give me something to work with...
                     </h1>
                     <p className="text-sm text-gray-600 md:text-base dark:text-gray-400">
-                        Playlists need at least 30 tracks to create a proper color arrangement. Add
-                        more songs and try again!
+                        Playlists need at least {MIN_TRACKS} tracks (100-500 works well) to create a
+                        suitable gradient. Add some more songs and try again!
                     </p>
                 </div>
             </div>
@@ -110,14 +126,78 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
                 <p className="text-secondary-text mb-2 px-12 text-center text-sm md:text-base">
                     Track out of place? Tap it to select a better color option.
                 </p>
-                <label className="text-secondary-text mb-2 flex cursor-pointer items-center justify-center gap-2 text-sm">
-                    <input
-                        type="checkbox"
-                        checked={onePerAlbum}
-                        onChange={(e) => setOnePerAlbum(e.target.checked)}
-                    />
-                    One track per album
-                </label>
+                <div className="text-secondary-text mb-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                        <label className="flex items-center gap-2">
+                            Sort by
+                            <select
+                                value={sortMode}
+                                onChange={(e) => setSortMode(e.target.value as SortMode)}
+                                className="border-border bg-surface text-foreground cursor-pointer rounded-full border px-3 py-1"
+                            >
+                                {Object.entries(SORT_MODES).map(([value, label]) => (
+                                    <option key={value} value={value}>
+                                        {label}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                        <button
+                            type="button"
+                            aria-label="About the sort options"
+                            onClick={() => setIsSortInfoOpen(true)}
+                            className="hover:text-foreground cursor-pointer rounded-full p-1 duration-300"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                                strokeLinecap="round"
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 16v-5M12 8h.01" />
+                            </svg>
+                        </button>
+                    </div>
+                    <label className="flex cursor-pointer items-center gap-2">
+                        <input
+                            type="checkbox"
+                            checked={onePerAlbum}
+                            onChange={(e) => setOnePerAlbum(e.target.checked)}
+                        />
+                        One track per album
+                    </label>
+                    {/* Light to dark has no hue order to start from */}
+                    {sortMode !== 'lightness' && sortedTracks.length > 0 && (
+                        <div className="flex items-center gap-2">
+                            <label className="flex cursor-pointer items-center gap-2">
+                                Starting color
+                                <input
+                                    type="color"
+                                    value={chroma(startColor ?? getColor(sortedTracks[0])).hex()}
+                                    onChange={(e) =>
+                                        setStartColor(
+                                            chroma(e.target.value).rgb() as [number, number, number]
+                                        )
+                                    }
+                                    className="border-border bg-surface h-7 w-10 cursor-pointer rounded border p-0.5"
+                                />
+                            </label>
+                            {startColor && (
+                                <button
+                                    onClick={() => setStartColor(null)}
+                                    className="hover:text-foreground cursor-pointer underline"
+                                >
+                                    Reset
+                                </button>
+                            )}
+                        </div>
+                    )}
+                </div>
                 <ul className="scrollbar-thin scrollbar-thumb-gray-400 grid flex-1 grid-cols-4 gap-2 overflow-y-auto px-4 md:grid-cols-6">
                     {sortedTracks.map((item, index) => {
                         const src = getArtworkUrl(item.track, 1);
@@ -153,6 +233,8 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
                     </button>
                 </div>
             </div>
+
+            {isSortInfoOpen && <SortInfoDialog onClose={() => setIsSortInfoOpen(false)} />}
 
             {isConfirming && (
                 <ConfirmSaveDialog
@@ -228,12 +310,24 @@ export default function PlaylistClient({ playlist, session }: PlaylistClientProp
                                     })}
                                 </div>
 
+                                {sortMode !== 'lightness' && (
+                                    <button
+                                        className="mt-4 cursor-pointer rounded-lg bg-gray-200 px-4 py-2 duration-300 hover:bg-gray-300 active:bg-gray-300 dark:bg-gray-600 dark:hover:bg-gray-500 dark:active:bg-gray-500"
+                                        onClick={() => {
+                                            setStartColor(currentColor);
+                                            setActiveTrackId(null);
+                                        }}
+                                    >
+                                        Start playlist from this color
+                                    </button>
+                                )}
+
                                 {/* Open in Spotify Button */}
                                 <a
                                     href={`https://open.spotify.com/track/${track.track.id}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-background hover:bg-black-active active:bg-black-active mt-4 cursor-pointer rounded-lg bg-black px-4 py-2 text-center font-bold duration-300 dark:bg-white"
+                                    className="text-background hover:bg-black-active active:bg-black-active mt-2 cursor-pointer rounded-lg bg-black px-4 py-2 text-center font-bold duration-300 dark:bg-white"
                                 >
                                     Open in Spotify
                                 </a>

@@ -1,28 +1,18 @@
-import chroma from 'chroma-js';
-import ColorThief, { LCHColor, RGBColor } from 'colorthief';
+import ColorThief, { RGBColor } from 'colorthief';
 import { TrackObject, EpisodeObject } from '@/types/spotify/playlist';
+import { getDominantColor } from './dominantColor';
 
 // This should really be a class...
 
 const IMAGE_LOAD_TIMEOUT = 8000;
 const FALLBACK_COLOR: RGBColor = [128, 128, 128];
-const COLORTHIEF_QUALIY = 2;
+const SAMPLE_SIZE = 64;
+const PALETTE_SIZE = 10;
 
 export type ProcessedTrack = {
     track: TrackObject | EpisodeObject;
-    dominantColor: LCHColor;
-    colorPalette: LCHColor[];
-    lch: LCHColor;
-};
-
-// Convert RGB to LCH color format
-export const getLCH = (rgb: [number, number, number]): [number, number, number] => {
-    try {
-        return chroma(rgb).lch() as [number, number, number];
-    } catch {
-        console.warn('Could not convert RGB to LCH, returning fallback');
-        return [50, 0, 0];
-    }
+    dominantColor: RGBColor;
+    colorPalette: RGBColor[];
 };
 
 // Get artwork src for track and episode objects
@@ -38,7 +28,18 @@ export const getArtworkUrl = (track: TrackObject | EpisodeObject, index: number 
     return images[index]?.url || images[2]?.url || FALLBACK_IMAGE;
 };
 
-// Extract artwork colors with ColorThief
+// Read the artwork's pixels at a reduced size
+const samplePixels = (img: HTMLImageElement): Uint8ClampedArray => {
+    const canvas = document.createElement('canvas');
+    canvas.width = SAMPLE_SIZE;
+    canvas.height = SAMPLE_SIZE;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw new Error('Canvas is not available');
+    context.drawImage(img, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
+    return context.getImageData(0, 0, SAMPLE_SIZE, SAMPLE_SIZE).data;
+};
+
+// Extract the dominant color, plus a ColorThief palette of alternatives
 const processTrack = async (
     thief: ColorThief,
     track: TrackObject | EpisodeObject
@@ -46,7 +47,6 @@ const processTrack = async (
     track: TrackObject | EpisodeObject;
     dominantColor: RGBColor;
     colorPalette: RGBColor[];
-    lch: LCHColor;
 }> => {
     const artworkUrl = getArtworkUrl(track);
 
@@ -58,7 +58,6 @@ const processTrack = async (
             track,
             dominantColor: FALLBACK_COLOR,
             colorPalette: [FALLBACK_COLOR],
-            lch: getLCH(FALLBACK_COLOR),
         });
 
         // A slow image must not reject the whole batch
@@ -73,19 +72,20 @@ const processTrack = async (
             clearTimeout(imgTimeout);
             try {
                 // Extract colors
-                const dominantColor = thief.getColor(img, COLORTHIEF_QUALIY) as RGBColor;
-                const colorPalette = (thief.getPalette(img) as RGBColor[]) || [dominantColor];
+                const dominantColor = getDominantColor(samplePixels(img)) ?? FALLBACK_COLOR;
+                const alternatives = thief.getPalette(img, PALETTE_SIZE) ?? [];
+                const colorPalette = [dominantColor, ...alternatives].slice(0, PALETTE_SIZE);
 
-                resolve({ track, dominantColor, colorPalette, lch: getLCH(dominantColor) });
+                resolve({ track, dominantColor, colorPalette });
             } catch {
-                console.warn(`ColorThief failed for ${track.name}, fallback used`);
+                console.warn(`Color extraction failed for ${track.name}, fallback used`);
                 resolve(fallback());
             }
         };
 
         img.onerror = () => {
             clearTimeout(imgTimeout);
-            console.warn(`ColorThief failed for ${track.name}, fallback used`);
+            console.warn(`Color extraction failed for ${track.name}, fallback used`);
             resolve(fallback());
         };
 
